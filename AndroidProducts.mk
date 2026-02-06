@@ -5,4 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/alpha_infiniti.mk
+    $(LOCAL_DIR)/lineage_infiniti.mk

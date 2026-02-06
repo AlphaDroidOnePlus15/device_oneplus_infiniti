@@ -1,9 +1,12 @@
 # Bluetooth
 bluetooth.device.default_name=OnePlus 15
+<<<<<<< HEAD
 
 # Display
 vendor.display.enable_spr_bypass=0
 vendor.display.enable_spr=1
+=======
+>>>>>>> 734b7cc (infiniti: Initial device tree conversion)
 
 # Graphics
 ro.surface_flinger.set_display_power_timer_ms=1000
