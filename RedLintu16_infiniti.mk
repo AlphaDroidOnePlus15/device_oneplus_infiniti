@@ -1,9 +1,3 @@
-#
-# Copyright (C) 2026 The LineageOS Project
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
@@ -11,10 +5,24 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from infiniti device
 $(call inherit-product, device/oneplus/infiniti/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/alpha/config/common_full_phone.mk)
+# Google Applications: the bare minimum from vendor/gms. BirdHouse shows the Google feed, so the
+# Pixel Launcher is left out there. Set to false for a build without Google Applications.
+REDLINTU16_GMS := true
+SETUP_WIZARD := true
+# RedWhite themes for recovery and the boot animation: light (white) or dark (black).
+REDLINTU16_RECOVERY_THEME := light
+REDLINTU16_BOOTANIMATION_THEME := light
 
-PRODUCT_NAME := alpha_infiniti
+# No sounds of any kind.
+# Complete silence. Pure bliss.
+$(call inheirt-product, vendor/RedLintu16/config/RedLintu16_Complete_Silence.mk)
+TARGET_COMPLETE_SILENCE := true
+
+# Inherit the RedLintu16 config for a phone.
+PHONE := true
+$(call inherit-product, vendor/RedLintu16/config/RedLintu16.mk)
+
+PRODUCT_NAME := RedLintu1_infiniti
 PRODUCT_DEVICE := infiniti
 PRODUCT_MANUFACTURER := OnePlus
 PRODUCT_BRAND := OnePlus
