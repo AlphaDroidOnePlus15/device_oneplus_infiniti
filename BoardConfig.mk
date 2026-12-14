@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-USE_PREBUILT_KERNEL ?= true
+USE_PREBUILT_KERNEL := true
 
 # Partitions
 BOARD_SUPER_PARTITION_SIZE := 17062428672
